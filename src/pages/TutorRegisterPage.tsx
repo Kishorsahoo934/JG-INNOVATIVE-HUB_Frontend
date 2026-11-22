@@ -436,6 +436,11 @@ const TutorRegisterPage = () => {
                 </div>
               </div>
 
+              <p className="text-[11px] text-muted-foreground leading-relaxed text-center">
+                By submitting your tutor profile, you agree to public display of your professional credentials and the processing of your details under our{' '}
+                <a href="/privacy-policy" target="_blank" className="text-primary underline">Privacy Policy</a> and the DPDP Act, 2023.
+              </p>
+
               <Button type="submit" className="w-full py-6 text-base font-semibold" disabled={isSubmitting}>
                 {isSubmitting ? 'Submitting Application...' : 'Submit Tutor Application'}
               </Button>

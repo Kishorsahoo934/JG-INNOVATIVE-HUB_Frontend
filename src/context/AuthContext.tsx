@@ -7,6 +7,8 @@ export type RegisterPayload = {
   password: string;
   name?: string;
   mobile?: string;
+  consentToTerms?: boolean;
+  marketingConsent?: boolean;
 };
 
 interface AuthContextType {
@@ -69,12 +71,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const register = async (payload: RegisterPayload) => {
-    const { email, password, name, mobile } = payload;
+    const { email, password, name, mobile, consentToTerms, marketingConsent } = payload;
     const res = await authApi.register({
       name: name || email.split('@')[0],
       email,
       password,
       ...(mobile?.trim() ? { mobile: mobile.trim() } : {}),
+      consentToTerms,
+      marketingConsent,
     });
     if (res.success && res.data) {
       const d = res.data as { token?: string; user?: User & { id?: string } };

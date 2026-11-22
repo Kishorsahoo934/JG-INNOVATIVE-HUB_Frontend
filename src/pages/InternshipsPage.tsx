@@ -758,6 +758,11 @@ const InternshipsPage = () => {
                               />
                             </div>
 
+                            <p className="text-[11px] text-muted-foreground leading-relaxed text-center">
+                              By applying, you consent to the processing of your application data and resume for technical evaluation in accordance with our{' '}
+                              <a href="/privacy-policy" target="_blank" className="text-primary underline">Privacy Policy</a> and the DPDP Act, 2023.
+                            </p>
+
                             <Button 
                               type="submit" 
                               className="w-full py-5 font-bold mt-2 rounded-xl text-sm" 

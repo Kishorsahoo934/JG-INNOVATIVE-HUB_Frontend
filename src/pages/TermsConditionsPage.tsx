@@ -79,6 +79,20 @@ const TermsConditionsPage = () => {
                     Innovative Hub, its founder Jagadeswar Pati, and team members shall not be held liable for any direct, indirect, incidental, or consequential damages resulting from the use of components purchased, circuit implementations, electrical mishaps, or workshop materials. Hardware experimentation involves risks; please follow appropriate safety protocols when handling voltage and electronics.
                   </p>
                 </div>
+
+                <div>
+                  <h2 className="text-xl font-bold text-foreground mb-4">7. DPDP Act, 2023 Compliance & Data Principal Duties</h2>
+                  <p className="mb-3">
+                    Your use of this platform and the submission of personal data are governed by India&apos;s <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>. Pursuant to Section 15 of the Act, every Data Principal using Innovative Hub agrees to observe the following statutory duties:
+                  </p>
+                  <ul className="list-disc pl-6 space-y-2">
+                    <li>Not impersonate any other individual when registering an account, purchasing items, or submitting internship/tutor applications.</li>
+                    <li>Ensure all submitted personal data (including phone numbers, delivery addresses, and identity credentials) is true, accurate, and up to date.</li>
+                    <li>Not suppress any material information when providing personal details required for verification or courier fulfillment.</li>
+                    <li>Not register false, malicious, or frivolous grievances with the Grievance Officer or the Data Protection Board of India.</li>
+                    <li>Individuals under 18 must use the platform only with verifiable parental or lawful guardian consent.</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

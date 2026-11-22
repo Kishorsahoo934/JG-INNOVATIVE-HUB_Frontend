@@ -198,6 +198,11 @@ ${formData.detailedDescription}
                 </label>
               </div>
 
+              <p className="text-[11px] text-muted-foreground leading-relaxed text-center">
+                By submitting this project request, you agree to the processing of your project requirements and contact details under our{' '}
+                <a href="/privacy-policy" target="_blank" className="text-primary underline">Privacy Policy</a> and India&apos;s DPDP Act, 2023.
+              </p>
+
               <Button type="submit" disabled={isSubmitting} className="w-full text-base font-semibold py-6">
                 {isSubmitting ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : null}
                 Submit Project Request

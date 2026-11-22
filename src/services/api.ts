@@ -1,4 +1,4 @@
-﻿// API Service for connecting to external backend
+// API Service for connecting to external backend
 const PRODUCTION_API_URL = 'https://jg-innovative-hub-backend.onrender.com';
 const configuredApiUrl = typeof import.meta.env.VITE_API_URL === 'string'
   ? import.meta.env.VITE_API_URL.trim()
@@ -64,6 +64,8 @@ export const authApi = {
     email: string;
     password: string;
     mobile?: string;
+    consentToTerms?: boolean;
+    marketingConsent?: boolean;
   }) => {
     return fetchWithAuth<{ token: string; user: User }>('/api/auth/register', {
       method: 'POST',
@@ -1118,6 +1120,19 @@ export interface User {
     graduationYear?: number;
     course?: string;
   };
+  consent?: {
+    accepted?: boolean;
+    acceptedAt?: string;
+    policyVersion?: string;
+    marketingConsent?: boolean;
+    withdrawnAt?: string;
+  };
+  nominee?: {
+    name?: string;
+    relationship?: string;
+    contact?: string;
+    email?: string;
+  };
 }
 
 export interface TutorApplicationData {
@@ -1268,4 +1283,86 @@ export const projectBookingApi = {
     const res = await fetchWithAuth<unknown>('/api/project-bookings/my-bookings');
     return res as ApiResponse<any[]>;
   }
+};
+
+// ============ DPDP ACT PRIVACY API ============
+export const privacyApi = {
+  /** DPDP Act Section 11 - Right to access summary of personal data & export archive */
+  exportData: async () => {
+    const token = getAuthToken();
+    const res = await fetch(`${API_URL}/api/privacy/export-data`, {
+      headers: {
+        ...(token && { Authorization: `Bearer ${token}` }),
+      },
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ message: 'Failed to export data' }));
+      throw new Error(err.message || 'Failed to export data');
+    }
+    const data = await res.json();
+    const blob = new Blob([JSON.stringify(data.data || data, null, 2)], { type: 'application/json' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `innovative_hub_personal_data_${Date.now()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    window.URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+    return data;
+  },
+
+  /** DPDP Act Section 12(3) - Right to erasure ("Right to be Forgotten") */
+  deleteAccount: async (payload: { password?: string; reason?: string }) => {
+    return fetchWithAuth<{ message: string }>('/api/privacy/delete-account', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  /** DPDP Act Section 14 - Right to nominate */
+  updateNominee: async (nominee: { name: string; relationship: string; contact: string; email?: string }) => {
+    return fetchWithAuth<{ message: string; data: any }>('/api/privacy/nominee', {
+      method: 'PUT',
+      body: JSON.stringify(nominee),
+    });
+  },
+
+  /** DPDP Act Section 6(4) - Consent management & withdrawal */
+  updateConsentPreferences: async (payload: { marketingConsent?: boolean; withdrawNonEssential?: boolean }) => {
+    return fetchWithAuth<{ message: string; data: any }>('/api/privacy/consent', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  /** DPDP Act Section 13 - Right of grievance redressal */
+  submitGrievance: async (data: {
+    name: string;
+    email: string;
+    phone?: string;
+    category: string;
+    subject: string;
+    description: string;
+  }) => {
+    const token = getAuthToken();
+    const res = await fetch(`${API_URL}/api/privacy/grievance`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token && { Authorization: `Bearer ${token}` }),
+      },
+      body: JSON.stringify(data),
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      throw new Error(result.message || 'Failed to submit grievance');
+    }
+    return result;
+  },
+
+  getGrievanceStatus: async (ticketId: string) => {
+    const res = await fetch(`${API_URL}/api/privacy/grievance/${encodeURIComponent(ticketId)}`);
+    return res.json();
+  },
 };

@@ -19,6 +19,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import HomePage from "./pages/HomePage";
 import EShopHomePage from "./pages/EShopHomePage";
 import RealtimeBoundary from "./components/RealtimeBoundary";
+import CookieConsentBanner from "./components/CookieConsentBanner";
 
 // Route-level code splitting: lazy load pages for smaller initial bundle
 const ProductListingPage = lazy(() => import("./pages/ProductListingPage"));
@@ -84,7 +85,8 @@ const App = () => (
             <Sonner />
             <BrowserRouter>
               <ScrollToTop />
-                <VisitorTracker />
+              <VisitorTracker />
+              <CookieConsentBanner />
               <Suspense fallback={<PageFallback />}>
                 <Routes>
                   <Route path="/" element={<Layout><HomePage /></Layout>} />

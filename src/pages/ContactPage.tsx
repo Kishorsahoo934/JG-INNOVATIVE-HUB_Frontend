@@ -240,6 +240,10 @@ const ContactPage = () => {
                     {errorMessage}
                   </div>
                 )}
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  By submitting this form, you acknowledge that your contact details and message will be processed to respond to your inquiry in compliance with our{' '}
+                  <a href="/privacy-policy" className="text-primary underline">Privacy Policy</a> and the Digital Personal Data Protection Act, 2023.
+                </p>
                 <Button type="submit" className="w-full rounded-lg">
                   {isSubmitting ? 'Sending...' : 'Send Message'}
                 </Button>

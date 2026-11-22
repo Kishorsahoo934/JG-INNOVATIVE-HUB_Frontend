@@ -4,7 +4,7 @@ import {
   Package, Heart, Settings, MapPin, LogOut,
   ChevronRight, ExternalLink, Truck, Clock, CheckCircle2,
   Plus, Pencil, Trash2, Eye, EyeOff, ShoppingCart,
-  Copy, Check, GraduationCap, Calendar
+  Copy, Check, GraduationCap, Calendar, ShieldCheck, Download, AlertTriangle
 } from 'lucide-react';
 import Layout from '../components/Layout';
 import SEO from '@/components/SEO';
@@ -30,7 +30,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
-import { ordersApi, userApi, sessionsApi, consultationApi, projectBookingApi, workshopsApi, internshipsApi, Order, Address, SessionSlot, Workshop, InternshipApplication } from '../services/api';
+import { ordersApi, userApi, sessionsApi, consultationApi, projectBookingApi, workshopsApi, internshipsApi, privacyApi, Order, Address, SessionSlot, Workshop, InternshipApplication } from '../services/api';
 import { formatPrice } from '@/utils/price';
 import { normalizeIndianMobile10, isValidIndianMobile10 } from '@/utils/phone';
 import { PLACEHOLDER_IMAGE } from '@/constants/media';
@@ -107,6 +107,36 @@ const AccountPage = () => {
     pincode: '',
     isDefault: false,
   });
+
+  // DPDP Act Compliance & Privacy State
+  const [isExportingData, setIsExportingData] = useState(false);
+  const [nomineeForm, setNomineeForm] = useState({
+    name: user?.nominee?.name || '',
+    relationship: user?.nominee?.relationship || '',
+    contact: user?.nominee?.contact || '',
+    email: user?.nominee?.email || '',
+  });
+  const [isSavingNominee, setIsSavingNominee] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(user?.consent?.marketingConsent ?? false);
+  const [isSavingConsent, setIsSavingConsent] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteReason, setDeleteReason] = useState('');
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+
+  useEffect(() => {
+    if (user?.nominee) {
+      setNomineeForm({
+        name: user.nominee.name || '',
+        relationship: user.nominee.relationship || '',
+        contact: user.nominee.contact || '',
+        email: user.nominee.email || '',
+      });
+    }
+    if (user?.consent) {
+      setMarketingConsent(Boolean(user.consent.marketingConsent));
+    }
+  }, [user]);
 
   const returnTo = searchParams.get('returnTo');
   const tabParam = searchParams.get('tab');
@@ -369,6 +399,92 @@ const AccountPage = () => {
     }
   };
 
+  // DPDP Act Privacy Handlers
+  const handleExportData = async () => {
+    setIsExportingData(true);
+    try {
+      await privacyApi.exportData();
+      toast({
+        title: 'Data archive downloaded',
+        description: 'Your complete personal data report has been generated under DPDP Act Section 11.',
+      });
+    } catch (err) {
+      toast({
+        title: 'Export failed',
+        description: err instanceof Error ? err.message : 'Could not export data.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsExportingData(false);
+    }
+  };
+
+  const handleSaveNominee = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSavingNominee(true);
+    try {
+      await privacyApi.updateNominee(nomineeForm);
+      await refreshUser();
+      toast({
+        title: 'Nominee updated',
+        description: 'Your nominee under DPDP Act Section 14 has been recorded.',
+      });
+    } catch (err) {
+      toast({
+        title: 'Failed to update nominee',
+        description: err instanceof Error ? err.message : 'Could not save nominee details.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSavingNominee(false);
+    }
+  };
+
+  const handleSaveConsent = async () => {
+    setIsSavingConsent(true);
+    try {
+      await privacyApi.updateConsentPreferences({ marketingConsent });
+      await refreshUser();
+      toast({
+        title: 'Consent preferences updated',
+        description: 'Your data processing preferences have been saved under DPDP Act Section 6(4).',
+      });
+    } catch (err) {
+      toast({
+        title: 'Update failed',
+        description: err instanceof Error ? err.message : 'Could not update consent preferences.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSavingConsent(false);
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    setIsDeletingAccount(true);
+    try {
+      const res = await privacyApi.deleteAccount({
+        password: deletePassword,
+        reason: deleteReason,
+      });
+      toast({
+        title: 'Account deleted',
+        description: res.message || 'Your account and personal data have been permanently erased.',
+      });
+      setIsDeleteDialogOpen(false);
+      logout();
+      navigate('/');
+    } catch (err) {
+      toast({
+        title: 'Deletion failed',
+        description: err instanceof Error ? err.message : 'Could not delete account. Check your password or pending orders.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsDeletingAccount(false);
+    }
+  };
+
   // Handle set default address (any address can be set as default)
   const handleSetDefault = async (addressId: string) => {
     if (!addressId) return;
@@ -590,6 +706,22 @@ const AccountPage = () => {
                   <div className="flex items-center gap-3">
                     <Settings className="w-4.5 h-4.5" />
                     <span>Account Settings</span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 opacity-60" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleTabChange('privacy')}
+                  className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                    activeTab === 'privacy'
+                      ? 'bg-primary text-primary-foreground shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <ShieldCheck className="w-4.5 h-4.5" />
+                    <span>Privacy & Data Rights</span>
                   </div>
                   <ChevronRight className="w-4 h-4 opacity-60" />
                 </button>
@@ -1334,6 +1466,252 @@ const AccountPage = () => {
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            {/* Privacy & DPDP Act Data Rights Tab */}
+            <TabsContent value="privacy" className="space-y-6">
+              <Card className="bg-card/60 backdrop-blur-sm border-border">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <ShieldCheck className="w-5 h-5 text-primary" />
+                    Digital Personal Data Protection & Statutory Rights
+                  </CardTitle>
+                  <CardDescription>
+                    Manage your statutory rights under India&apos;s Digital Personal Data Protection Act, 2023 (DPDP Act).
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {/* Section 11: Right to Access & Export Data */}
+                  <div className="p-4 rounded-xl border border-border bg-background space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
+                          <Download className="w-4 h-4 text-primary" />
+                          Download My Personal Data Archive (Section 11)
+                        </h4>
+                        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                          Export a machine-readable JSON summary of all personal data, orders, enrollments, and third-party processors.
+                        </p>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleExportData}
+                        disabled={isExportingData}
+                        className="shrink-0 text-xs min-h-[38px] flex items-center gap-2"
+                      >
+                        <Download className="w-4 h-4" />
+                        {isExportingData ? 'Generating Archive...' : 'Download Data (.JSON)'}
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Section 14: Right to Nominate */}
+                  <div className="p-4 rounded-xl border border-border bg-background space-y-3">
+                    <div>
+                      <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-primary" />
+                        Register a Nominee (Section 14)
+                      </h4>
+                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                        Designate an individual who shall exercise your data rights in the event of death or incapacity.
+                      </p>
+                    </div>
+
+                    <form onSubmit={handleSaveNominee} className="grid sm:grid-cols-2 gap-3 pt-2">
+                      <div className="space-y-1">
+                        <Label htmlFor="nom-name" className="text-xs">Nominee Full Name</Label>
+                        <Input
+                          id="nom-name"
+                          value={nomineeForm.name}
+                          onChange={(e) => setNomineeForm({ ...nomineeForm, name: e.target.value })}
+                          placeholder="Full name of nominee"
+                          className="text-xs"
+                          required
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <Label htmlFor="nom-rel" className="text-xs">Relationship</Label>
+                        <Input
+                          id="nom-rel"
+                          value={nomineeForm.relationship}
+                          onChange={(e) => setNomineeForm({ ...nomineeForm, relationship: e.target.value })}
+                          placeholder="e.g. Spouse, Parent, Sibling"
+                          className="text-xs"
+                          required
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <Label htmlFor="nom-contact" className="text-xs">Nominee Mobile / Phone</Label>
+                        <Input
+                          id="nom-contact"
+                          value={nomineeForm.contact}
+                          onChange={(e) => setNomineeForm({ ...nomineeForm, contact: e.target.value })}
+                          placeholder="10-digit mobile"
+                          className="text-xs"
+                          required
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <Label htmlFor="nom-email" className="text-xs">Nominee Email (Optional)</Label>
+                        <Input
+                          id="nom-email"
+                          type="email"
+                          value={nomineeForm.email}
+                          onChange={(e) => setNomineeForm({ ...nomineeForm, email: e.target.value })}
+                          placeholder="nominee@example.com"
+                          className="text-xs"
+                        />
+                      </div>
+                      <div className="sm:col-span-2 pt-1">
+                        <Button type="submit" size="sm" disabled={isSavingNominee} className="text-xs">
+                          {isSavingNominee ? 'Saving Nominee...' : 'Save Nominee'}
+                        </Button>
+                      </div>
+                    </form>
+                  </div>
+
+                  {/* Section 6(4): Consent & Communications */}
+                  <div className="p-4 rounded-xl border border-border bg-background space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="space-y-1">
+                        <h4 className="text-sm font-semibold text-foreground">
+                          Marketing & Technical Updates Consent (Section 6)
+                        </h4>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          Receive announcements regarding new robotics kits, technical workshops, and engineering updates. You can opt out at any time.
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <label className="text-xs cursor-pointer select-none text-muted-foreground" htmlFor="acc-marketing">
+                          {marketingConsent ? 'Subscribed' : 'Opted Out'}
+                        </label>
+                        <input
+                          id="acc-marketing"
+                          type="checkbox"
+                          checked={marketingConsent}
+                          onChange={(e) => setMarketingConsent(e.target.checked)}
+                          className="w-4 h-4 rounded text-primary"
+                        />
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={handleSaveConsent}
+                          disabled={isSavingConsent}
+                          className="text-xs min-h-[36px]"
+                        >
+                          {isSavingConsent ? 'Saving...' : 'Update Preference'}
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Grievance Redressal Direct Link */}
+                  <div className="p-4 rounded-xl border border-border bg-muted/20 space-y-2">
+                    <h4 className="text-sm font-semibold text-foreground">
+                      Grievance Redressal & Contact Officer (Section 13)
+                    </h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      Have concerns about how your data is being handled? Contact our Grievance Officer at{' '}
+                      <strong className="text-foreground">grievance@innovative-hub.com</strong> or submit an official grievance ticket online.
+                    </p>
+                    <Link
+                      to="/privacy-policy#grievance"
+                      className="inline-flex items-center gap-1.5 text-xs text-primary underline font-medium hover:text-primary/80 pt-1"
+                    >
+                      File Official Privacy Grievance Ticket &rarr;
+                    </Link>
+                  </div>
+
+                  {/* Section 12(3): Right to Erasure / Delete Account */}
+                  <div className="p-4 rounded-xl border border-destructive/30 bg-destructive/5 space-y-3">
+                    <div>
+                      <h4 className="text-sm font-bold text-destructive flex items-center gap-2">
+                        <AlertTriangle className="w-4 h-4 text-destructive" />
+                        Right to Erasure & Account Deletion (Section 12(3))
+                      </h4>
+                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                        Permanently delete your profile and personal data. Per DPDP Act Section 8(7), invoice records required under Indian financial and GST regulations will be retained in an anonymized format without personal identifiers.
+                      </p>
+                    </div>
+
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => setIsDeleteDialogOpen(true)}
+                      className="text-xs min-h-[38px]"
+                    >
+                      Delete My Account & Personal Data
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Account Deletion Confirmation Dialog */}
+              <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+                <DialogContent className="max-w-md">
+                  <DialogHeader>
+                    <DialogTitle className="text-destructive flex items-center gap-2">
+                      <AlertTriangle className="w-5 h-5" />
+                      Confirm Account & Data Deletion
+                    </DialogTitle>
+                    <DialogDescription className="text-xs text-muted-foreground">
+                      This action permanently removes your personal profile, wishlist, and cart from Innovative Hub under Section 12 of the DPDP Act. This action cannot be reversed.
+                    </DialogDescription>
+                  </DialogHeader>
+
+                  <div className="space-y-3 py-2">
+                    {user?.authProvider === 'email' && (
+                      <div className="space-y-1.5">
+                        <Label htmlFor="del-pass" className="text-xs">Confirm Your Password</Label>
+                        <Input
+                          id="del-pass"
+                          type="password"
+                          value={deletePassword}
+                          onChange={(e) => setDeletePassword(e.target.value)}
+                          placeholder="Enter your account password"
+                          className="text-xs"
+                        />
+                      </div>
+                    )}
+                    <div className="space-y-1.5">
+                      <Label htmlFor="del-reason" className="text-xs">Reason for Deletion (Optional)</Label>
+                      <Input
+                        id="del-reason"
+                        value={deleteReason}
+                        onChange={(e) => setDeleteReason(e.target.value)}
+                        placeholder="Help us understand why you are leaving"
+                        className="text-xs"
+                      />
+                    </div>
+                  </div>
+
+                  <DialogFooter className="flex gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setIsDeleteDialogOpen(false)}
+                      className="text-xs"
+                    >
+                      Cancel
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="sm"
+                      disabled={isDeletingAccount}
+                      onClick={handleDeleteAccount}
+                      className="text-xs"
+                    >
+                      {isDeletingAccount ? 'Deleting Account...' : 'Permanently Delete Everything'}
+                    </Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
             </TabsContent>
           </Tabs>
             </div>

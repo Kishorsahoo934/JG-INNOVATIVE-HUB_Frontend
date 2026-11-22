@@ -254,7 +254,11 @@ const WorkshopDetailPage = () => {
                     </div>
                   </div>
                 </CardContent>
-                <CardFooter className="pt-4 border-t border-border/40 bg-muted/5">
+                <CardFooter className="pt-4 border-t border-border/40 bg-muted/5 flex-col gap-2">
+                  <p className="text-[11px] text-muted-foreground leading-relaxed text-center w-full">
+                    Enrollment details are processed under our{' '}
+                    <a href="/privacy-policy" target="_blank" className="text-primary underline">Privacy Policy</a> and the DPDP Act, 2023.
+                  </p>
                   {isEnrolled ? (
                     <Button className="w-full gap-1.5 font-bold py-5 text-sm" asChild>
                       <a href={workshop.googleFormLink || workshop.meetingLink} target="_blank" rel="noopener noreferrer">

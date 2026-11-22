@@ -6,6 +6,7 @@ import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
 import LogoMark from '@/components/LogoMark';
 import { authApi } from '@/services/api';
@@ -72,6 +73,8 @@ const LoginPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showResendVerify, setShowResendVerify] = useState(false);
   const [isResending, setIsResending] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const googleButtonRef = useRef<HTMLDivElement | null>(null);
   const googleRenderedRef = useRef(false);
   
@@ -103,6 +106,15 @@ const LoginPage: React.FC = () => {
         toast({ title: 'Welcome back!', description: 'You have logged in successfully.' });
         navigate(getRedirectPath(searchParams), { replace: true });
       } else {
+        if (!consentAccepted) {
+          toast({
+            title: 'Consent required',
+            description: 'Under the DPDP Act 2023, please accept the Terms and Privacy Policy to create an account.',
+            variant: 'destructive',
+          });
+          setIsLoading(false);
+          return;
+        }
         const m = normalizeIndianMobile10(formData.mobile);
         if (formData.mobile.trim()) {
           if (!isValidIndianMobile10(m)) {
@@ -120,6 +132,8 @@ const LoginPage: React.FC = () => {
           password: formData.password,
           name: formData.name,
           ...(m && formData.mobile.trim() ? { mobile: m } : {}),
+          consentToTerms: true,
+          marketingConsent,
         });
         toast({
           title: 'Account created!',
@@ -357,6 +371,42 @@ const LoginPage: React.FC = () => {
                 <p className="text-xs text-muted-foreground">
                   If you add a number, use the correct mobile you can be reached on. Wrong numbers may delay or cancel delivery; paid amounts may be non-refundable per policy.
                 </p>
+              </div>
+            )}
+
+            {/* DPDP Act 2023 Explicit Consent Checkboxes */}
+            {!isLogin && (
+              <div className="space-y-3 pt-2 pb-1 text-xs border-t border-border/60">
+                <div className="flex items-start space-x-2.5">
+                  <Checkbox
+                    id="dpdp-consent"
+                    checked={consentAccepted}
+                    onCheckedChange={(checked) => setConsentAccepted(checked === true)}
+                    className="mt-0.5"
+                  />
+                  <Label htmlFor="dpdp-consent" className="text-xs text-muted-foreground leading-snug cursor-pointer font-normal">
+                    I agree to the{' '}
+                    <Link to="/terms-conditions" target="_blank" className="text-primary underline">
+                      Terms & Conditions
+                    </Link>{' '}
+                    and acknowledge the collection & processing of my personal data under the{' '}
+                    <Link to="/privacy-policy" target="_blank" className="text-primary underline">
+                      Privacy Policy
+                    </Link>{' '}
+                    in compliance with the Digital Personal Data Protection Act, 2023 (DPDP Act). I confirm I am 18 years or older (or have parental/guardian consent). <span className="text-destructive">*</span>
+                  </Label>
+                </div>
+                <div className="flex items-start space-x-2.5">
+                  <Checkbox
+                    id="marketing-consent"
+                    checked={marketingConsent}
+                    onCheckedChange={(checked) => setMarketingConsent(checked === true)}
+                    className="mt-0.5"
+                  />
+                  <Label htmlFor="marketing-consent" className="text-xs text-muted-foreground leading-snug cursor-pointer font-normal">
+                    (Optional) I consent to receiving technical updates, hardware product releases, and workshop notifications. You can withdraw this consent anytime.
+                  </Label>
+                </div>
               </div>
             )}
 

@@ -49,8 +49,9 @@ const Footer = () => {
   ];
 
   const legalLinks = [
-    { name: 'Privacy Policy', path: '/privacy-policy' },
+    { name: 'Privacy Policy (DPDP Act)', path: '/privacy-policy' },
     { name: 'Terms & Conditions', path: '/terms-conditions' },
+    { name: 'Grievance Redressal', path: '/privacy-policy#grievance' },
   ];
 
   const socialLinks = [
@@ -113,6 +114,15 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-cookie-preferences'))}
+                  className="text-sm text-footer-muted hover:text-white hover:translate-x-1 transition-all duration-200 inline-block py-1 touch-manipulation text-left cursor-pointer"
+                >
+                  Consent & Cookie Preferences
+                </button>
+              </li>
             </ul>
           </div>
 
