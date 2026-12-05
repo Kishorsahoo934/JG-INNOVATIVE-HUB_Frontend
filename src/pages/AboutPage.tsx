@@ -38,7 +38,7 @@ const AboutPage = () => {
     <Layout>
       <SEO
         title="About JG Innovative Hub — Learn, Build, Share, Innovate"
-        description="JG Innovative Hub Pvt. Ltd. is an innovation-driven technology and product engineering company in Odisha. Meet founder Jagadeswar Pati, co-founder Gopal Krushna Mahapatra, and discover our vision."
+        description="JG Innovative Hub Pvt. Ltd. is an innovation-driven technology and product engineering company in Odisha. Meet founder Jagadeswar Pati and discover our vision."
         path="/about"
       />
       <style>{`
@@ -135,9 +135,9 @@ const AboutPage = () => {
           <div className="container mx-auto px-4 max-w-6xl">
             <ScrollReveal>
               <div className="text-center mb-12 max-w-2xl mx-auto">
-                <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight mb-4">Founder & Directors</h2>
+                <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight mb-4">Founder & Director</h2>
                 <p className="text-base sm:text-lg text-muted-foreground text-justify">
-                  Meet the visionaries leading JG Innovative Hub toward strategic technological advancement and expansion.
+                  Meet the visionary leading JG Innovative Hub toward strategic technological advancement and expansion.
                 </p>
               </div>
             </ScrollReveal>
@@ -178,47 +178,6 @@ const AboutPage = () => {
                       </p>
                       <blockquote className="font-serif italic text-primary text-base sm:text-lg border-l-4 border-primary/45 pl-4 py-1.5 my-4 bg-primary/5 rounded-r-xl leading-relaxed text-justify">
                         “As the CEO, I lead the organization's strategic direction, product innovation initiatives, research programs, partnerships, and business expansion efforts. I believe that innovation becomes meaningful when technology is transformed into practical solutions.”
-                      </blockquote>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Co-Founder Profile */}
-              <ScrollReveal delay={200} className="w-full">
-                <div className="bg-card border border-border/60 hover:border-primary/45 hover:shadow-md transition-all rounded-3xl p-8 sm:p-10 block md:flow-root group">
-                  <div className="w-full md:w-52 flex flex-col items-center mx-auto md:mx-0 md:float-right md:ml-8 md:mb-6 mb-6">
-                    <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border border-border bg-muted/30 shadow-inner group-hover:border-primary/50 transition-colors">
-                      <img 
-                        src="/assets/My Poster.png" 
-                        alt="Gopal Krushna Mahapatra"
-                        onError={(e) => {
-                          const target = e.currentTarget;
-                          if (target.src !== '/placeholder.svg' && !target.src.endsWith('/placeholder.svg')) {
-                            target.onerror = null;
-                            target.src = '/placeholder.svg';
-                          }
-                        }}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                    <div className="mt-4 text-center">
-                      <span className="text-xs text-primary font-bold uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full">
-                        Co-Founder & Director
-                      </span>
-                    </div>
-                  </div>
-                  <div className="space-y-4">
-                    <div className="text-center md:text-left">
-                      <h3 className="text-2xl sm:text-3xl font-black text-foreground hover:text-primary transition-colors">Gopal Krushna Mahapatra</h3>
-                      <p className="text-sm sm:text-base text-primary font-bold mt-1">Chief Operating Officer (COO)</p>
-                    </div>
-                    <div className="text-sm sm:text-base text-muted-foreground/90 font-medium leading-relaxed space-y-3 text-justify">
-                      <p>
-                        Gopal Krushna Mahapatra is the Co-Founder and Director of JG Innovative Hub Pvt. Ltd. He brings expertise in Artificial Intelligence (AI), Internet of Things (IoT), Embedded Systems, Automation, Product Engineering, and Technology Operations. His commitment to innovation and execution plays a vital role in transforming ideas into scalable and market-ready solutions.
-                      </p>
-                      <blockquote className="font-serif italic text-primary text-base sm:text-lg border-l-4 border-primary/45 pl-4 py-1.5 my-4 bg-primary/5 rounded-r-xl leading-relaxed text-justify">
-                        “As the COO, I oversee organizational operations, project execution, technology implementation, team development, and strategic growth. I believe that great innovation happens when ideas meet execution to build a technology-driven future.”
                       </blockquote>
                     </div>
                   </div>
