@@ -13,6 +13,7 @@ const Header = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
+    { name: 'Product Development', path: '/product-development' },
     { name: 'Workshop', path: '/workshops' },
     { name: 'Internship', path: '/internships' },
     { name: 'About Us', path: '/about' },
@@ -36,12 +37,12 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
+                className={`text-sm font-medium whitespace-nowrap transition-colors hover:text-primary ${
                   isActive(link.path) ? 'text-primary' : 'text-gray-300'
                 }`}
               >

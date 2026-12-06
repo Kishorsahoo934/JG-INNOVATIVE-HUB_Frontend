@@ -4,6 +4,8 @@ import { Mail, Phone, Clock, FileText, Share2, Tag, Server, CheckCircle } from '
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import SEO from '@/components/SEO';
+import { buildBreadcrumbListNode } from '@/lib/breadcrumbJsonLd';
+import { getBaseUrl, SITE_NAME } from '@/lib/seo';
 import EShopLayout from '../components/EShopLayout';
 import { developedProductsApi, DevelopedProduct } from '../services/api';
 import { PLACEHOLDER_IMAGE } from '@/constants/media';
@@ -60,6 +62,11 @@ const DevelopedProductDetailPage = () => {
   if (isLoading) {
     return (
       <EShopLayout hideSearch>
+        <SEO
+          title="Product Development Case Study"
+          description="Explore custom hardware product development engineering case studies at JG Innovative Hub."
+          path={id ? `/product-development/${id}` : '/product-development'}
+        />
         <div className="container mx-auto px-4 py-8 max-w-6xl">
           <Skeleton className="h-8 w-48 mb-8" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
@@ -78,6 +85,12 @@ const DevelopedProductDetailPage = () => {
   if (!product) {
     return (
       <EShopLayout hideSearch>
+        <SEO
+          title="Product Not Found"
+          description="This product development case study does not exist or has been removed."
+          path="/product-development"
+          noIndex
+        />
         <div className="container mx-auto px-4 py-32 text-center max-w-lg">
           <Server className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
           <h2 className="text-2xl font-bold text-foreground mb-2">Product Not Found</h2>
@@ -91,6 +104,7 @@ const DevelopedProductDetailPage = () => {
   }
 
   const images = product.images && product.images.length > 0 ? product.images : [{ url: PLACEHOLDER_IMAGE, publicId: '' }];
+  const baseUrl = getBaseUrl();
 
   return (
     <EShopLayout hideSearch>
@@ -99,18 +113,28 @@ const DevelopedProductDetailPage = () => {
         description={product.description}
         path={`/product-development/${product._id}`}
         image={images[0].url}
-        ogType="article"
+        ogType="website"
         jsonLd={[
           JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Product',
-            name: product.name,
-            description: product.description,
-            image: images[0].url,
-            brand: {
-              '@type': 'Brand',
-              name: 'Innovative Hub'
-            }
+            '@graph': [
+              {
+                '@type': 'Product',
+                name: product.name,
+                url: `${baseUrl}/product-development/${product._id}`,
+                description: product.description,
+                image: images[0].url,
+                brand: {
+                  '@type': 'Brand',
+                  name: SITE_NAME,
+                },
+              },
+              buildBreadcrumbListNode([
+                { name: 'Home', path: '/' },
+                { name: 'Product Development', path: '/product-development' },
+                { name: product.name, path: `/product-development/${product._id}` },
+              ]),
+            ],
           })
         ]}
       />

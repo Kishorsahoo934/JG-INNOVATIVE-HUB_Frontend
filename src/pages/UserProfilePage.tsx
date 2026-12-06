@@ -7,6 +7,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { internshipsApi, publicProfileApi, userApi, User, type InternshipApplication, type Workshop, workshopsApi } from '../services/api';
 import { toast } from 'sonner';
+import SEO from '@/components/SEO';
 
 const PLACEHOLDER_IMAGE = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80";
 
@@ -200,6 +201,12 @@ const UserProfilePage: React.FC = () => {
 
   return (
     <div className="network-bg min-h-screen py-10 sm:py-16 md:py-20 text-foreground">
+      <SEO
+        title={`${profileUser.name} · Member Profile`}
+        description={`Member profile on JG Innovative Hub.`}
+        path={userId ? `/profile/${userId}` : '/profile'}
+        noIndex
+      />
       <div className="container mx-auto px-4 max-w-4xl relative z-10">
         
         {/* Back Button */}

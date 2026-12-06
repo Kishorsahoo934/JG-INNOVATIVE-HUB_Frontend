@@ -11,6 +11,7 @@ const envPath = path.join(root, '.env');
 const sitemapPath = path.join(root, 'public', 'sitemap.xml');
 const robotsPath = path.join(root, 'public', 'robots.txt');
 const productCachePath = path.join(root, 'public', 'sitemap-products-cache.json');
+const developedProductCachePath = path.join(root, 'public', 'sitemap-developed-products-cache.json');
 
 const FALLBACK_SITE = 'https://inovative-hub.com';
 const FALLBACK_API = 'http://127.0.0.1:5000';
@@ -55,15 +56,23 @@ const CATEGORY_SLUGS = [
   'miscellaneous',
 ];
 
-/** User-requested defaults: changefreq weekly, priority 0.8 (homepage 1.0). */
+/** Core public routes prioritized for Google Sitelinks & indexing. */
 const STATIC_ENTRIES = [
   ['/', 'weekly', '1.0'],
-  ['/eshop', 'weekly', '0.8'],
-  ['/eshop/products', 'weekly', '0.8'],
+  ['/eshop', 'weekly', '0.9'],
+  ['/eshop/products', 'weekly', '0.9'],
+  ['/product-development', 'weekly', '0.9'],
+  ['/workshops', 'weekly', '0.8'],
+  ['/project-kits', 'weekly', '0.8'],
+  ['/gallery', 'weekly', '0.8'],
+  ['/internships', 'weekly', '0.8'],
+  ['/tutor-directory', 'weekly', '0.7'],
   ['/about', 'weekly', '0.8'],
   ['/contact', 'weekly', '0.8'],
   ['/faq', 'weekly', '0.8'],
-  ['/order-tracking', 'weekly', '0.8'],
+  ['/order-tracking', 'weekly', '0.7'],
+  ['/privacy-policy', 'monthly', '0.5'],
+  ['/terms-conditions', 'monthly', '0.5'],
 ];
 
 function escapeXml(s) {
@@ -79,10 +88,10 @@ function urlEl(loc, changefreq, priority, lastmod) {
   return `  <url><loc>${escapeXml(loc)}</loc>${lm}<changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
 }
 
-function loadCachedProductIds() {
-  if (!fs.existsSync(productCachePath)) return [];
+function loadCachedIds(cachePath) {
+  if (!fs.existsSync(cachePath)) return [];
   try {
-    const raw = JSON.parse(fs.readFileSync(productCachePath, 'utf8'));
+    const raw = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
     if (!Array.isArray(raw)) return [];
     return raw.map((x) => String(x || '').trim()).filter(Boolean);
   } catch {
@@ -90,16 +99,16 @@ function loadCachedProductIds() {
   }
 }
 
-function saveCachedProductIds(ids) {
-  fs.writeFileSync(productCachePath, JSON.stringify(Array.from(new Set(ids)), null, 2), 'utf8');
+function saveCachedIds(cachePath, ids) {
+  fs.writeFileSync(cachePath, JSON.stringify(Array.from(new Set(ids)), null, 2), 'utf8');
 }
 
-async function fetchAllProductIds(apiBase) {
+async function fetchAllIds(apiBase, endpointPath) {
   const ids = [];
   const limit = 100;
   let skip = 0;
   for (;;) {
-    const u = new URL('/api/products', apiBase);
+    const u = new URL(endpointPath, apiBase);
     u.searchParams.set('skip', String(skip));
     u.searchParams.set('limit', String(limit));
     const res = await fetch(u.href, { headers: { Accept: 'application/json' } });
@@ -114,6 +123,26 @@ async function fetchAllProductIds(apiBase) {
     skip += limit;
   }
   return ids;
+}
+
+async function appendDynamicUrls({ api, endpointPath, routePrefix, cachePath, label, pushUrl, lastmod }) {
+  try {
+    const ids = await fetchAllIds(api, endpointPath);
+    saveCachedIds(cachePath, ids);
+    for (const id of ids) {
+      pushUrl(`${routePrefix}/${encodeURIComponent(id)}`, 'weekly', '0.8', lastmod);
+    }
+    console.log(`Sitemap: added ${ids.length} ${label} URLs from ${api}`);
+  } catch (e) {
+    const cachedIds = loadCachedIds(cachePath);
+    for (const id of cachedIds) {
+      pushUrl(`${routePrefix}/${encodeURIComponent(id)}`, 'weekly', '0.8', lastmod);
+    }
+    console.warn(`Sitemap: ${label} fetch skipped —`, e.message || e);
+    if (cachedIds.length > 0) {
+      console.log(`Sitemap: used ${cachedIds.length} cached ${label} URLs`);
+    }
+  }
 }
 
 async function main() {
@@ -139,23 +168,25 @@ async function main() {
     pushUrl(loc, 'weekly', '0.8', lastmod);
   }
 
-  try {
-    const productIds = await fetchAllProductIds(api);
-    saveCachedProductIds(productIds);
-    for (const id of productIds) {
-      pushUrl(`${site}/product/${encodeURIComponent(id)}`, 'weekly', '0.8', lastmod);
-    }
-    console.log('Sitemap: added', productIds.length, 'product URLs from', api);
-  } catch (e) {
-    const cachedIds = loadCachedProductIds();
-    for (const id of cachedIds) {
-      pushUrl(`${site}/product/${encodeURIComponent(id)}`, 'weekly', '0.8', lastmod);
-    }
-    console.warn('Sitemap: product fetch skipped —', e.message || e);
-    if (cachedIds.length > 0) {
-      console.log('Sitemap: used', cachedIds.length, 'cached product URLs');
-    }
-  }
+  await appendDynamicUrls({
+    api,
+    endpointPath: '/api/products',
+    routePrefix: `${site}/product`,
+    cachePath: productCachePath,
+    label: 'product',
+    pushUrl,
+    lastmod,
+  });
+
+  await appendDynamicUrls({
+    api,
+    endpointPath: '/api/developed-products',
+    routePrefix: `${site}/product-development`,
+    cachePath: developedProductCachePath,
+    label: 'developed product',
+    pushUrl,
+    lastmod,
+  });
 
   lines.push('</urlset>');
   fs.writeFileSync(sitemapPath, lines.join('\n'), 'utf8');

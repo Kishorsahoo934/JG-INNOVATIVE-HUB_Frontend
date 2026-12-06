@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { 
   ShieldCheck, Wrench, LayoutGrid, ArrowRight, Mail, Phone, Cpu, CircuitBoard, 
@@ -13,6 +13,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { useToast } from '@/hooks/use-toast';
 import SEO from '@/components/SEO';
+import { getBaseUrl, SITE_NAME } from '@/lib/seo';
+import { buildBreadcrumbListNode } from '@/lib/breadcrumbJsonLd';
 import EShopLayout from '../components/EShopLayout';
 import ProjectBookingForm from '../components/ProjectBookingForm';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -247,11 +249,81 @@ ${formData.comments}`;
     }
   };
 
+  const productDevJsonLd = useMemo(() => {
+    const baseUrl = getBaseUrl();
+    const pageUrl = `${baseUrl}/product-development`;
+    const graph: Record<string, unknown>[] = [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: `Product Development & Custom Hardware Engineering | ${SITE_NAME}`,
+        description:
+          'End-to-end custom hardware product development in India: PCB design, embedded firmware, IoT prototyping, 3D enclosures, testing, and manufacturing support.',
+        isPartOf: { '@id': `${baseUrl}/#website` },
+      },
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Product Development & Custom Hardware Engineering',
+        serviceType: 'Custom Hardware Product Development',
+        url: pageUrl,
+        description:
+          'Transform your innovative idea into a real electronic product. From concept, PCB design, embedded firmware, prototyping, testing, to final manufacturing support.',
+        provider: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: baseUrl,
+        },
+        areaServed: {
+          '@type': 'Country',
+          name: 'India',
+        },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Hardware Product Development Capabilities',
+          itemListElement: [
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Custom PCB Design & Schematic Routing' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Embedded Firmware & IoT Development' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Rapid Prototyping & 3D Printing Enclosures' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Testing, DFM & Manufacturing Support' } },
+          ],
+        },
+      },
+      buildBreadcrumbListNode([
+        { name: 'Home', path: '/' },
+        { name: 'Product Development', path: '/product-development' },
+      ]),
+    ];
+
+    if (faqs.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.title,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.description,
+          },
+        })),
+      });
+    }
+
+    return JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    });
+  }, [faqs]);
+
   return (
     <EShopLayout hideSearch={true}>
       <SEO 
-        title="Hardware Engineering Reimagined | Product Development"
-        description="Transform your innovative idea into a real electronic product. From concept, PCB design, embedded firmware, prototyping, testing, to manufacturing support."
+        title="Product Development & Custom Hardware Engineering"
+        description="End-to-end hardware product development by JG Innovative Hub. From concept, PCB design, embedded firmware, prototyping, and testing to manufacturing support."
+        keywords="product development, custom hardware engineering, PCB design India, embedded firmware, IoT prototyping, robotics engineering Odisha, electronics manufacturing support, JG Innovative Hub"
+        path="/product-development"
+        jsonLd={[productDevJsonLd]}
       />
 
       {/* 1. HERO SECTION */}
@@ -278,15 +350,22 @@ ${formData.comments}`;
           `}</style>
 
           <div className="container mx-auto px-4 relative z-10 text-center max-w-4xl">
+            <nav className="flex items-center justify-center gap-1.5 text-xs sm:text-sm text-muted-foreground mb-5" aria-label="Breadcrumb">
+              <Link to="/" className="hover:text-foreground transition-colors">
+                Home
+              </Link>
+              <span aria-hidden>/</span>
+              <span className="text-foreground font-medium">Product Development</span>
+            </nav>
             <Badge className="mb-6 px-4 py-1.5 bg-primary/10 text-primary hover:bg-primary/20 border-primary/20 rounded-full font-medium text-sm animate-fade-in">
               End-to-End Hardware Solutions
             </Badge>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-foreground mb-6 tracking-tight leading-tight">
               <span className="inline-block animate-in fade-in slide-in-from-bottom-8 duration-700 [animation-delay:100ms] fill-mode-both">
-                Hardware Engineering,
+                Product Development,
               </span> <br className="hidden md:block"/>
               <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary/60 to-primary animate-in fade-in zoom-in-50 duration-1000 [animation-delay:600ms] fill-mode-both animate-gradient-x animate-text-glow mt-2 hover:scale-105 transition-transform cursor-default">
-                Reimagined
+                Hardware Reimagined
               </span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 [animation-delay:1000ms] fill-mode-both">

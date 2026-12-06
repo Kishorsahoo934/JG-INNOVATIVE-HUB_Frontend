@@ -145,6 +145,7 @@ const HomePage = () => {
     '@graph': [
       {
         '@type': 'WebSite',
+        '@id': 'https://inovative-hub.com/#website',
         name: 'JG Innovative Hub',
         url: 'https://inovative-hub.com/',
         potentialAction: {
@@ -155,8 +156,68 @@ const HomePage = () => {
       },
       {
         '@type': 'Organization',
+        '@id': 'https://inovative-hub.com/#organization',
         name: 'JG Innovative Hub',
         url: 'https://inovative-hub.com/',
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Engineering Products & Services',
+          itemListElement: [
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Product Development',
+                url: 'https://inovative-hub.com/product-development',
+                description:
+                  'Custom hardware product development, PCB design, embedded firmware, rapid prototyping, and manufacturing support.',
+              },
+            },
+          ],
+        },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': 'https://inovative-hub.com/#navigation',
+        name: 'Primary Site Navigation',
+        itemListElement: [
+          {
+            '@type': 'SiteNavigationElement',
+            position: 1,
+            name: 'E-Shop',
+            url: 'https://inovative-hub.com/eshop',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 2,
+            name: 'All Products',
+            url: 'https://inovative-hub.com/eshop/products',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 3,
+            name: 'Product Development',
+            url: 'https://inovative-hub.com/product-development',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 4,
+            name: 'Robotics Workshops',
+            url: 'https://inovative-hub.com/workshops',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 5,
+            name: 'Project Kits',
+            url: 'https://inovative-hub.com/project-kits',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 6,
+            name: 'Our Gallery',
+            url: 'https://inovative-hub.com/gallery',
+          },
+        ],
       },
     ],
   });
@@ -165,7 +226,8 @@ const HomePage = () => {
     <>
       <SEO
         title="Robotics, IoT & Embedded Systems in Odisha"
-        description="Your all-in-one innovation platform for robotics, IoT, and embedded systems. Shop components, kits, and tutorials — tools, knowledge, and community to turn ideas into real-world solutions."
+        description="Your all-in-one innovation platform for robotics, IoT, embedded systems, and custom hardware product development. Shop electronic components, project kits, PCB prototyping, and workshops."
+        keywords="JG Innovative Hub, product development, custom hardware engineering, PCB design Odisha, robotics, IoT, embedded systems, electronic components, project kits"
         path="/"
         jsonLd={[homePageJsonLd]}
       />
