@@ -211,7 +211,7 @@ const InternshipsPage = () => {
           amount: orderData.amount,
           currency: orderData.currency,
           order_id: orderData.orderId,
-          name: 'JG Innovative Hub',
+          name: 'Innovative Hub',
           description: `Self-Funded Internship - ${selectedTier === '1-month' ? '1 Month' : selectedTier === '45-days' ? '45 Days' : '2 Months'}`,
           prefill: {
             name: form.name.trim(),

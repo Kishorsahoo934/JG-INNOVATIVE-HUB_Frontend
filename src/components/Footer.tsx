@@ -130,9 +130,9 @@ const Footer = () => {
 
           {/* Column 4: Links / Social */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">JG Innovative Hub</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">INNOVATIVE HUB</h4>
             <p className="text-sm text-footer-muted leading-relaxed mb-6">
-              JG Innovative Hub Pvt. Ltd. is an innovation-driven technology and product engineering company. We bridge the gap between concept and implementation by creating solutions for a smarter, more connected, and sustainable future.
+              Innovative Hub is an innovation-driven technology and product engineering brand of JG Innovative Hub Pvt. Ltd., founded by Mr. Jagadeswar Pati. We bridge the gap between ideas and implementation by developing innovative, intelligent, and sustainable solutions for a smarter and more connected future.
             </p>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-white mb-3">Follow Us</h4>
             <div className="flex flex-wrap gap-3.5 mt-2">
@@ -155,7 +155,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-footer-muted text-center sm:text-left">
-            © {new Date().getFullYear()} JG Innovative Hub. All rights reserved.
+            © {new Date().getFullYear()} Innovative Hub. All rights reserved.
           </p>
           <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 text-xs text-footer-muted">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />

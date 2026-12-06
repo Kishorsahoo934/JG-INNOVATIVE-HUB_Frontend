@@ -16,7 +16,7 @@ import SEO from '@/components/SEO';
 import ScrollReveal from '@/components/ScrollReveal';
 
 const AboutPage = () => {
-  const fullText = "JG Innovative Hub";
+  const fullText = "Innovative Hub";
   const [typedText, setTypedText] = useState("");
   const [isTypingDone, setIsTypingDone] = useState(false);
   
@@ -37,8 +37,8 @@ const AboutPage = () => {
   return (
     <Layout>
       <SEO
-        title="About JG Innovative Hub — Learn, Build, Share, Innovate"
-        description="JG Innovative Hub Pvt. Ltd. is an innovation-driven technology and product engineering company in Odisha. Meet founder Jagadeswar Pati and discover our vision."
+        title="About Innovative Hub — Learn, Build, Share, Innovate"
+        description="Innovative Hub is an innovation-driven technology and product engineering brand of JG Innovative Hub Pvt. Ltd. in Odisha. Meet founder Jagadeswar Pati and discover our vision."
         path="/about"
       />
       <style>{`
@@ -65,7 +65,7 @@ const AboutPage = () => {
                 About <span className={`text-primary pr-1 inline-block ${isTypingDone ? 'border-r-0' : 'border-r-4 border-primary typewriter-cursor'}`}>{typedText}</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed font-light max-w-3xl mx-auto text-justify">
-                JG Innovative Hub Pvt. Ltd. is an innovation-driven technology and product engineering company. We bridge the gap between concept and implementation by creating technologies that contribute to a smarter, more connected, and sustainable future.
+                Innovative Hub is an innovation-driven technology and product engineering brand of JG Innovative Hub Pvt. Ltd., founded by Mr. Jagadeswar Pati. We bridge the gap between ideas and implementation by developing innovative, intelligent, and sustainable solutions for a smarter and more connected future.
               </p>
             </div>
           </div>
@@ -137,7 +137,7 @@ const AboutPage = () => {
               <div className="text-center mb-12 max-w-2xl mx-auto">
                 <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight mb-4">Founder & Director</h2>
                 <p className="text-base sm:text-lg text-muted-foreground text-justify">
-                  Meet the visionary leading JG Innovative Hub toward strategic technological advancement and expansion.
+                  Meet the visionary leading Innovative Hub toward strategic technological advancement and expansion.
                 </p>
               </div>
             </ScrollReveal>
@@ -201,7 +201,7 @@ const AboutPage = () => {
                       JG Innovative Hub Pvt. Ltd. is headquartered in Gothapatna, Bhubaneswar, Khordha, Odisha, with an operational presence at STPI. Founded with the vision of transforming ideas into impactful solutions, the company is committed to advancing innovation through engineering excellence, research, emerging technologies, and practical problem-solving.
                     </p>
                     <p>
-                      Driven by a team of passionate engineers, innovators, researchers, and technology professionals, JG Innovative Hub continuously works toward building a strong innovation ecosystem that fosters creativity, collaboration, entrepreneurship, and technological advancement. We believe that meaningful innovation is achieved when knowledge, engineering, and execution come together to create solutions that generate long-term value for individuals, industries, businesses, and communities.
+                      Driven by a team of passionate engineers, innovators, researchers, and technology professionals, Innovative Hub continuously works toward building a strong innovation ecosystem that fosters creativity, collaboration, entrepreneurship, and technological advancement. We believe that meaningful innovation is achieved when knowledge, engineering, and execution come together to create solutions that generate long-term value for individuals, industries, businesses, and communities.
                     </p>
                   </div>
                 </div>

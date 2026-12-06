@@ -64,7 +64,7 @@ const DevelopedProductDetailPage = () => {
       <EShopLayout hideSearch>
         <SEO
           title="Product Development Case Study"
-          description="Explore custom hardware product development engineering case studies at JG Innovative Hub."
+          description="Explore custom hardware product development engineering case studies at Innovative Hub."
           path={id ? `/product-development/${id}` : '/product-development'}
         />
         <div className="container mx-auto px-4 py-8 max-w-6xl">

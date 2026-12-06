@@ -203,7 +203,7 @@ const UserProfilePage: React.FC = () => {
     <div className="network-bg min-h-screen py-10 sm:py-16 md:py-20 text-foreground">
       <SEO
         title={`${profileUser.name} · Member Profile`}
-        description={`Member profile on JG Innovative Hub.`}
+        description={`Member profile on Innovative Hub.`}
         path={userId ? `/profile/${userId}` : '/profile'}
         noIndex
       />

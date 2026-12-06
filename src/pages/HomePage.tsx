@@ -146,7 +146,7 @@ const HomePage = () => {
       {
         '@type': 'WebSite',
         '@id': 'https://inovative-hub.com/#website',
-        name: 'JG Innovative Hub',
+        name: 'Innovative Hub',
         url: 'https://inovative-hub.com/',
         potentialAction: {
           '@type': 'SearchAction',
@@ -157,7 +157,7 @@ const HomePage = () => {
       {
         '@type': 'Organization',
         '@id': 'https://inovative-hub.com/#organization',
-        name: 'JG Innovative Hub',
+        name: 'Innovative Hub',
         url: 'https://inovative-hub.com/',
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
@@ -227,7 +227,7 @@ const HomePage = () => {
       <SEO
         title="Robotics, IoT & Embedded Systems in Odisha"
         description="Your all-in-one innovation platform for robotics, IoT, embedded systems, and custom hardware product development. Shop electronic components, project kits, PCB prototyping, and workshops."
-        keywords="JG Innovative Hub, product development, custom hardware engineering, PCB design Odisha, robotics, IoT, embedded systems, electronic components, project kits"
+        keywords="Innovative Hub, product development, custom hardware engineering, PCB design Odisha, robotics, IoT, embedded systems, electronic components, project kits"
         path="/"
         jsonLd={[homePageJsonLd]}
       />
@@ -278,7 +278,7 @@ const HomePage = () => {
         {/* Hero Content */}
         <div className="relative z-10 container mx-auto px-4 text-center pt-24 pb-6 md:pt-32 md:pb-8">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 animate-fade-in italic">
-            JG Innovative Hub Pvt. Ltd.
+            Innovative Hub
           </h1>
           <p className="text-sm md:text-base text-gray-300 max-w-2xl mx-auto mb-6 animate-fade-in px-4" style={{ animationDelay: '0.2s' }}>
             Your all-in-one innovation platform for robotics, IoT, and embedded systems. We provide the tools, knowledge, and community to transform your ideas into real-world solutions.

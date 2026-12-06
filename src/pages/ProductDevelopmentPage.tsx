@@ -166,7 +166,7 @@ const ProductDevelopmentPage = () => {
       await loadRazorpay();
       const orderData = await fetchWithAuth<{ orderId: string; amount: number; currency: string; keyId: string; }>('/api/contact/consultation/order', { method: 'POST' });
       const options = {
-        key: orderData.data?.keyId, amount: orderData.data?.amount, currency: orderData.data?.currency, name: 'JG Innovative Hub', description: 'Product Development Consultation', order_id: orderData.data?.orderId,
+        key: orderData.data?.keyId, amount: orderData.data?.amount, currency: orderData.data?.currency, name: 'Innovative Hub', description: 'Product Development Consultation', order_id: orderData.data?.orderId,
         handler: async (response: any) => {
           try {
                         const compiledMessage = `
@@ -320,8 +320,8 @@ ${formData.comments}`;
     <EShopLayout hideSearch={true}>
       <SEO 
         title="Product Development & Custom Hardware Engineering"
-        description="End-to-end hardware product development by JG Innovative Hub. From concept, PCB design, embedded firmware, prototyping, and testing to manufacturing support."
-        keywords="product development, custom hardware engineering, PCB design India, embedded firmware, IoT prototyping, robotics engineering Odisha, electronics manufacturing support, JG Innovative Hub"
+        description="End-to-end hardware product development by Innovative Hub. From concept, PCB design, embedded firmware, prototyping, and testing to manufacturing support."
+        keywords="product development, custom hardware engineering, PCB design India, embedded firmware, IoT prototyping, robotics engineering Odisha, electronics manufacturing support, Innovative Hub"
         path="/product-development"
         jsonLd={[productDevJsonLd]}
       />

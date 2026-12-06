@@ -76,7 +76,7 @@ const PrivacyPolicyPage = () => {
   return (
     <Layout>
       <SEO
-        title="Privacy Policy (DPDP Act, 2023) — JG Innovative Hub"
+        title="Privacy Policy (DPDP Act, 2023) — Innovative Hub"
         description="Comprehensive Data Protection and Privacy Policy in compliance with India's Digital Personal Data Protection Act, 2023 (DPDP Act)."
         path="/privacy-policy"
       />
